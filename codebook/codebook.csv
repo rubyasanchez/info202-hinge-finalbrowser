@@ -1,0 +1,27 @@
+Facet,Value,Notes,Definition / rule
+Primary Topic,(facet principle),Invented,"The aspect of Hinge or the dating experience that the review is mainly about, regardless of whether the reviewer sees it favorably or unfavorably."
+Primary Topic,Dating outcome story,,"Centers on the reviewer's own dating result (meeting someone, a relationship, a marriage) rather than a specific feature of the app."
+Primary Topic,Matching and discovery,,"Algorithms, who is shown, visibility, filters, preferences, or how many potential matches there are."
+Primary Topic,Payment and monetization,,"Pricing, subscriptions, paywalls, paid features, or pressure to spend."
+Primary Topic,Account moderation,,"Bans, suspensions, appeals, reporting, or enforcement."
+Primary Topic,Technical and usability,,"Bugs, messages not loading, login problems, interface design, app features."
+Primary Topic,Other users,,"The behavior or quality of other people: ghosting, low effort, not replying."
+Primary Topic,Trust and privacy,,"Verification and face scans, fake profiles, scams, personal data, safety."
+Primary Topic,Hinge overall,,Judges Hinge as a whole (the app overall) without naming any specific aspect.
+Primary Topic,Other topic,Residual,"A specific, interpretable aspect of Hinge or dating that fits none of the topics above."
+Primary Topic,Uncodable,Residual,"Gibberish, fragments or emoji-only reviews with no interpretable topic."
+Primary Topic,(rule 1: one topic),,"Assign exactly one topic per review: the one the reviewer spends the most words on. If tied, the title decides, then whichever is mentioned first."
+Primary Topic,(rule 2: no matches),,"No matches: Matching if the reviewer blames the app, Other users if they blame people."
+Primary Topic,(rule 3: success stories),,A success story that mainly praises a feature gets that feature's topic; otherwise it is a Dating outcome story.
+Primary Topic,(rule 4: secondary topics),,"Secondary topics go in Notes (""Also mentions..."")."
+Primary Topic,(rule 5: Hinge overall vs Uncodable),,"Hinge overall needs words that judge the app (""Good"", ""Trash""). Emoji-only reviews, gibberish and fragments with no judgment are Uncodable."
+Primary Topic,(rule 6: Hinge overall vs Dating outcome story),,"If the reviewer mentions their own dating result, even implied (""designed to be deleted"" after meeting someone), it is a Dating outcome story. If they only judge the app, it is Hinge overall."
+Platform Evaluation,(facet principle),Invented,"The evaluative stance expressed or clearly implied toward Hinge in the written review, independent of the star rating."
+Platform Evaluation,Positive,,"Expresses or clearly implies a favorable evaluation of Hinge without substantive criticism, including crediting it with a successful dating outcome."
+Platform Evaluation,Negative,,Expresses an unfavorable evaluation of Hinge without substantive praise.
+Platform Evaluation,Mixed,,Expresses both favorable and unfavorable evaluations.
+Platform Evaluation,Neutral,,"Gives interpretable information (a feature request, an observation) without expressing or implying an evaluation of Hinge."
+Platform Evaluation,Indeterminate,Residual,Content whose evaluative meaning can't be reliably interpreted.
+Platform Evaluation,(decision rule),,"Explicit praise (""Best app ever"", ""Thanks Hinge"") is the prototype of Positive. A success story posted as a review (""Met my husband"") implies praise and is also Positive, at the edge of the category. Neutral is only for information with no stance toward Hinge."
+Star Rating,(facet principle),Existing metadata,The rating the reviewer assigned on the App Store (1 to 5 stars).
+Date,(sortable field),"Existing metadata, not a facet","Date the review was posted (Sept 16 to Oct 4, 2026). Shown for sorting, not filtering."
