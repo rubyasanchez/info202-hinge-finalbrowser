@@ -69,8 +69,54 @@ mark{background:var(--key);color:#141414;padding:0 2px;border-radius:3px}
 .more{margin-top:16px;width:100%}
 .empty{padding:40px 0;color:var(--muted);text-align:center}
 footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color:var(--muted)}
-@media(min-width:900px){.frow{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 @media(max-width:600px){header{grid-template-columns:minmax(0,1fr)}.deck{display:none}.count{margin:0 0 10px;font-size:15px;color:var(--muted)}.card{padding:18px}.frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.ms{position:relative}
+.ms summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms summary::-webkit-details-marker{display:none}
+.ms summary::after{content:"▾";color:var(--muted);flex:none}
+.ms[open] summary{border-color:var(--ink)}
+.ms.on summary{background:var(--pick);border-color:var(--mix)}
+.ms .panel{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:max(100%,300px);max-height:340px;overflow:auto;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.ms .opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.ms .opt:hover{background:var(--panel)}
+.ms .opt input{width:18px;height:18px;accent-color:var(--ink);flex:none}
+.ms .opt .n{margin-left:auto;color:var(--muted);font-size:13px}
+.ms .opt.zero{opacity:.45}
+.ms .panel .clr{width:100%;min-height:34px;margin-top:4px;font-size:13px;background:var(--panel);border-color:transparent}
+.src{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px dashed var(--muted);color:var(--muted);white-space:nowrap}
+.src.hand{border-style:solid;border-color:var(--ink);color:var(--ink)}
+@media(min-width:900px){.frow{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1fr) auto}}
+
+.more{margin-top:10px}
+.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);min-height:32px;display:inline-flex;align-items:center;gap:6px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"▾"}
+.more[open] summary::after{content:"▴"}
+.more summary:hover{color:var(--ink)}
+.more dl{margin:6px 0 0;padding:12px 14px;background:var(--panel);border-radius:14px;display:grid;gap:8px;font-size:14px}
+.more .dr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}
+.more dt{color:var(--muted);font-weight:600}
+.more dd{margin:0;color:var(--ink)}
+.more .def{color:var(--muted);font-size:13px;margin-top:2px}
+.cf{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--card);color:var(--ink);margin-left:4px}
+.cf.low{color:var(--neg)}
+@media(max-width:600px){.more .dr{grid-template-columns:1fr;gap:2px}}
+
+.t0{--c:light-dark(#a16207,#facc15)}
+.t1{--c:light-dark(#0f766e,#2dd4bf)}
+.t2{--c:light-dark(#7e22ce,#c084fc)}
+.t3{--c:light-dark(#c2410c,#fb923c)}
+.t4{--c:light-dark(#15803d,#4ade80)}
+.t5{--c:light-dark(#0369a1,#38bdf8)}
+.t6{--c:light-dark(#4f46e5,#a5b4fc)}
+.t7{--c:light-dark(#57534e,#d6d3d1)}
+.t8{--c:light-dark(#78716c,#a8a29e)}
+.t9{--c:light-dark(#78716c,#a8a29e)}
+.lab.topic{background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+.chip.topic{background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);display:inline-flex;align-items:center;gap:6px}
 </style>
 </head>
 <body>
@@ -87,9 +133,14 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color
     <button type="submit">Search</button>
   </div>
   <div class="frow">
-    <label class="fl" for="f-tp">Topic<select id="f-tp" data-f="tp"></select></label>
-    <label class="fl" for="f-ev">Evaluation<select id="f-ev" data-f="ev"></select></label>
-    <label class="fl" for="f-s">Stars<select id="f-s" data-f="s"></select></label>
+    <div class="fl"><span>Topic</span><details class="ms" id="ms-tp"><summary id="sum-tp">All</summary><div class="panel" id="f-tp"></div></details></div>
+    <div class="fl"><span>Evaluation</span><details class="ms" id="ms-ev"><summary id="sum-ev">All</summary><div class="panel" id="f-ev"></div></details></div>
+    <div class="fl"><span>Stars</span><details class="ms" id="ms-s"><summary id="sum-s">All</summary><div class="panel" id="f-s"></div></details></div>
+    <label class="fl" for="f-src">Labels<select id="f-src">
+      <option value="all">All</option>
+      <option value="hand">Hand-coded only</option>
+      <option value="pred">Predicted only</option>
+    </select></label>
     <label class="fl" for="sort">Sort<select id="sort">
       <option value="new">Newest first</option>
       <option value="old">Oldest first</option>
@@ -618,11 +669,12 @@ const TOPICS=["Dating outcome story","Matching and discovery","Payment and monet
 const EVALS=["Positive","Negative","Mixed","Neutral","Indeterminate"];
 const STARS=["5","4","3","2","1"];
 const DEFS={"Dating outcome story":"Centers on the reviewer's own dating result rather than a feature of the app.","Matching and discovery":"Algorithms, who is shown, visibility, filters, preferences, number of potential matches.","Payment and monetization":"Pricing, subscriptions, paywalls, paid features, pressure to spend.","Account moderation":"Bans, suspensions, appeals, reporting, enforcement.","Technical and usability":"Bugs, messages not loading, login problems, interface design, app features.","Other users":"The behavior or quality of other people: ghosting, low effort, not replying.","Trust and privacy":"Verification and face scans, fake profiles, scams, personal data, safety.","Hinge overall":"Judges Hinge as a whole without naming a specific aspect (soft residual).","Other topic":"An interpretable aspect that fits no topic above (residual).","Uncodable":"Gibberish, fragments or emoji-only reviews (residual).","Positive":"Expresses or clearly implies a favorable evaluation of Hinge, including crediting it with a successful outcome.","Negative":"Unfavorable evaluation without substantive praise.","Mixed":"Both favorable and unfavorable evaluations.","Neutral":"Information or a request with no stance toward Hinge.","Indeterminate":"Evaluative meaning can't be reliably interpreted (residual)."};
+const TCLS=Object.fromEntries(TOPICS.map((t,i)=>[t,"t"+i]));
 const FACETS=[{k:"tp",all:"All",vals:TOPICS},{k:"ev",all:"All",vals:EVALS},{k:"s",all:"All",vals:STARS}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tok=s=>(String(s).toLowerCase().match(/[a-z0-9']+/g)||[]);
 const $=id=>document.getElementById(id);
-const sel={tp:"",ev:"",s:""};
+const sel={tp:new Set(),ev:new Set(),s:new Set()};
 let D=[],idx=null,query="",shown=40;
 
 function buildIndex(){
@@ -637,8 +689,8 @@ function bm25(d,terms){
 }
 const low=d=>!d.h&&((d.tc!==null&&d.tc<0.5)||(d.ec!==null&&d.ec<0.5));
 function passes(d,skip){
-  for(const f of FACETS){if(f.k!==skip&&sel[f.k]&&String(d[f.k])!==sel[f.k])return false;}
-  const src="all";
+  for(const f of FACETS){if(f.k!==skip&&sel[f.k].size&&!sel[f.k].has(String(d[f.k])))return false;}
+  const src=$("f-src").value;
   if(src==="hand"&&!d.h)return false;
   if(src==="pred"&&d.h)return false;
   if(src==="sure"&&low(d))return false;
@@ -648,10 +700,16 @@ function passes(d,skip){
 function fillSelects(){
   FACETS.forEach(f=>{
     const base=D.filter(d=>passes(d,f.k));const c={};base.forEach(d=>{const v=String(d[f.k]);c[v]=(c[v]||0)+1;});
-    const el=$("f-"+f.k);
-    el.innerHTML=`<option value="">${f.all} (${base.length})</option>`+f.vals.map(v=>{const n=c[v]||0;const lab=f.k==="s"?(v+(v==="1"?" star":" stars")):v;return `<option value="${esc(v)}"${n||sel[f.k]===v?"":" disabled"}>${esc(lab)} (${n})</option>`;}).join("");
-    el.value=sel[f.k];el.classList.toggle("on",!!sel[f.k]);
+    const lab=v=>f.k==="s"?(v+(v==="1"?" star":" stars")):v;
+    $("f-"+f.k).innerHTML=f.vals.map(v=>{const n=c[v]||0,on=sel[f.k].has(v);
+      return `<label class="opt${n||on?"":" zero"}"><input type="checkbox" data-f="${f.k}" value="${esc(v)}"${on?" checked":""}${n||on?"":" disabled"}>${f.k==="tp"?`<span class="dot ${TCLS[v]}"></span>`:""}<span>${esc(lab(v))}</span><span class="n">${n}</span></label>`;}).join("")
+      +(sel[f.k].size?`<button type="button" class="clr" data-clear="${f.k}">Clear ${f.k==="tp"?"topics":f.k==="ev"?"evaluations":"stars"}</button>`:"");
+    const k=sel[f.k].size;
+    $("sum-"+f.k).textContent=k===0?"All":k===1?lab([...sel[f.k]][0]):`${k} selected`;
+    $("ms-"+f.k).classList.toggle("on",k>0);
   });
+  $("f-src").classList.toggle("on",$("f-src").value!=="all");
+  const rel=$("sort").querySelector('option[value="rel"]');rel.disabled=!query;if(!query&&$("sort").value==="rel")$("sort").value="new";
 }
 function hl(text,terms){
   const e=esc(text);const t=terms.map(x=>x.replace(/[^a-z0-9']/g,"")).filter(Boolean);if(!t.length)return e;
@@ -659,11 +717,17 @@ function hl(text,terms){
 }
 function fmtDate(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
 function cardHTML(d,terms){
-  const src=c=>d.h?`<span class="src">hand-coded</span>`:`<span class="src${c!==null&&c<0.5?" low":""}">predicted ${c===null?"":c.toFixed(2)}${c!==null&&c<0.5?" · low":""}</span>`;
+  const conf=c=>c===null?"":` <span class="cf${c<0.5?" low":""}">${c.toFixed(2)}${c<0.5?" · low confidence":""}</span>`;
+  const row=(k,v)=>`<div class="dr"><dt>${k}</dt><dd>${v}</dd></div>`;
+  const det=row("Labeled by",d.h?"Hand-coded by me":"Predicted by the classifier")
+    +row("Topic",`<span class="${TCLS[d.tp]||""}"><span class="dot"></span></span> ${esc(d.tp)}${d.h?"":conf(d.tc)}<div class="def">${esc(DEFS[d.tp]||"")}</div>`)
+    +row("Evaluation",`${esc(d.ev)}${d.h?"":conf(d.ec)}<div class="def">${esc(DEFS[d.ev]||"")}</div>`)
+    +row("Review ID",esc(d.id))+(query?row("Search score",`BM25 ${d.score.toFixed(2)}`):"");
   return `<article class="card"><div class="prompt">${hl(d.t,terms)}</div>
   <p class="answer">${hl(d.r,terms)}</p>
-  <div class="foot"><div class="labels"><span class="lab">${esc(d.tp)}</span><span class="lab ${esc(d.ev)}">${esc(d.ev)}</span></div>
-  <div class="meta"><span class="hearts" aria-label="${d.s} stars">${"♥".repeat(d.s)}<span class="e">${"♥".repeat(5-d.s)}</span></span><span>${fmtDate(d.d)}</span><span>${esc(d.id)}</span>${query?`<span>BM25 ${d.score.toFixed(2)}</span>`:""}</div></div></article>`;
+  <div class="foot"><div class="labels"><span class="lab topic ${TCLS[d.tp]||""}"><span class="dot"></span>${esc(d.tp)}</span><span class="lab ${esc(d.ev)}">${esc(d.ev)}</span></div>
+  <div class="meta"><span class="hearts" aria-label="${d.s} stars">${"♥".repeat(d.s)}<span class="e">${"♥".repeat(5-d.s)}</span></span><span>${fmtDate(d.d)}</span></div></div>
+  <details class="more"><summary>Details</summary><dl>${det}</dl></details></article>`;
 }
 function render(){
   const terms=query?[...new Set(tok(query))]:[];
@@ -675,7 +739,8 @@ function render(){
   R.sort(by[so]);
   $("cnt").textContent=R.length;$("cntl").textContent=R.length===1?"review shown":"reviews shown";
   const ch=[];if(query)ch.push(`<button type="button" class="chip" data-clear="q">Search: “${esc(query)}” ✕</button>`);
-  FACETS.forEach(f=>{if(sel[f.k])ch.push(`<button type="button" class="chip" data-clear="${f.k}">${esc(f.k==="s"?sel[f.k]+" stars":sel[f.k])} ✕</button>`);});
+  FACETS.forEach(f=>sel[f.k].forEach(v=>ch.push(f.k==="tp"?`<button type="button" class="chip topic ${TCLS[v]}" data-clear="tp" data-v="${esc(v)}"><span class="dot"></span>${esc(v)} ✕</button>`:`<button type="button" class="chip" data-clear="${f.k}" data-v="${esc(v)}">${esc(f.k==="s"?v+(v==="1"?" star":" stars"):v)} ✕</button>`)));
+  if($("f-src").value!=="all")ch.push(`<button type="button" class="chip" data-clear="src">${$("f-src").value==="hand"?"Hand-coded only":"Predicted only"} ✕</button>`);
   $("chips").innerHTML=ch.join("");
   $("list").innerHTML=R.length?R.slice(0,shown).map(d=>cardHTML(d,terms)).join(""):`<div class="empty">No reviews match. Remove a filter or change the search.</div>`;
   $("more").style.display=R.length>shown?"block":"none";
@@ -684,15 +749,17 @@ function render(){
 function go(){shown=40;render();}
 function runSearch(raw){query=raw.trim();if(query)$("sort").value="rel";else if($("sort").value==="rel")$("sort").value="new";go();}
 document.addEventListener("change",e=>{const t=e.target;
-  if(t.dataset&&t.dataset.f){sel[t.dataset.f]=t.value;go();}
-  else if(t.id==="sort")go();});
+  if(t.dataset&&t.dataset.f){const S=sel[t.dataset.f];t.checked?S.add(t.value):S.delete(t.value);const o=$("ms-"+t.dataset.f).open;go();$("ms-"+t.dataset.f).open=o;}
+  else if(t.id==="sort"||t.id==="f-src")go();});
+document.addEventListener("click",e=>{document.querySelectorAll("details.ms[open]").forEach(m=>{if(!m.contains(e.target))m.open=false;});});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll("details.ms[open]").forEach(m=>m.open=false);});
 $("sf").addEventListener("submit",e=>{e.preventDefault();runSearch($("q").value);});
 $("q").addEventListener("search",()=>{if(!$("q").value.trim())runSearch("");});
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.q){$("q").value=b.dataset.q;runSearch(b.dataset.q);}
-  else if(b.dataset.clear){if(b.dataset.clear==="q"){$("q").value="";runSearch("");}else{sel[b.dataset.clear]="";go();}}
-  else if(b.id==="reset"){sel.tp=sel.ev=sel.s="";$("q").value="";query="";$("sort").value="new";go();}
+  else if(b.dataset.clear){if(b.dataset.clear==="q"){$("q").value="";runSearch("");}else if(b.dataset.clear==="src"){$("f-src").value="all";go();}else{const S=sel[b.dataset.clear];b.dataset.v?S.delete(b.dataset.v):S.clear();go();}}
+  else if(b.id==="reset"){FACETS.forEach(f=>sel[f.k].clear());$("f-src").value="all";$("q").value="";query="";$("sort").value="new";go();}
   else if(b.id==="more"){shown+=40;render();}
 });
 $("defs").innerHTML=Object.entries(DEFS).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
