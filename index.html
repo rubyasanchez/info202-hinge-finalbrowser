@@ -117,6 +117,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color
 .lab.topic{background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
 .chip.topic{background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);display:inline-flex;align-items:center;gap:6px}
+#sort:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -142,9 +143,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:13px;color
       <option value="pred">Predicted only</option>
     </select></label>
     <label class="fl" for="sort">Sort<select id="sort">
+      <option value="rel" hidden disabled>By match</option>
       <option value="new">Newest first</option>
       <option value="old">Oldest first</option>
-      <option value="rel">Best match</option>
       <option value="hi">Most stars</option>
       <option value="lo">Fewest stars</option>
     </select></label>
@@ -709,7 +710,7 @@ function fillSelects(){
     $("ms-"+f.k).classList.toggle("on",k>0);
   });
   $("f-src").classList.toggle("on",$("f-src").value!=="all");
-  const rel=$("sort").querySelector('option[value="rel"]');rel.disabled=!query;if(!query&&$("sort").value==="rel")$("sort").value="new";
+  const sv=$("sort");if(query){if(sv.value!=="rel")sv.dataset.prev=sv.value;sv.value="rel";sv.disabled=true;}else{if(sv.value==="rel")sv.value=sv.dataset.prev||"new";sv.disabled=false;}
 }
 function hl(text,terms){
   const e=esc(text);const t=terms.map(x=>x.replace(/[^a-z0-9']/g,"")).filter(Boolean);if(!t.length)return e;
@@ -734,10 +735,10 @@ function render(){
   D.forEach(d=>d.score=terms.length?bm25(d,terms):0);
   fillSelects();
   const R=D.filter(d=>passes(d,null));
-  const so=$("sort").value;
+  const so=query?"rel":($("sort").value==="rel"?"new":$("sort").value);
   const by={rel:(a,b)=>(b.score-a.score)||b.d.localeCompare(a.d),new:(a,b)=>b.d.localeCompare(a.d)||a.id.localeCompare(b.id),old:(a,b)=>a.d.localeCompare(b.d)||a.id.localeCompare(b.id),hi:(a,b)=>b.s-a.s||b.d.localeCompare(a.d),lo:(a,b)=>a.s-b.s||b.d.localeCompare(a.d)};
   R.sort(by[so]);
-  $("cnt").textContent=R.length;$("cntl").textContent=R.length===1?"review shown":"reviews shown";
+  $("cnt").textContent=R.length;$("cntl").textContent=(R.length===1?"review shown":"reviews shown")+(query?", ranked by best match":"");
   const ch=[];if(query)ch.push(`<button type="button" class="chip" data-clear="q">Search: “${esc(query)}” ✕</button>`);
   FACETS.forEach(f=>sel[f.k].forEach(v=>ch.push(f.k==="tp"?`<button type="button" class="chip topic ${TCLS[v]}" data-clear="tp" data-v="${esc(v)}"><span class="dot"></span>${esc(v)} ✕</button>`:`<button type="button" class="chip" data-clear="${f.k}" data-v="${esc(v)}">${esc(f.k==="s"?v+(v==="1"?" star":" stars"):v)} ✕</button>`)));
   if($("f-src").value!=="all")ch.push(`<button type="button" class="chip" data-clear="src">${$("f-src").value==="hand"?"Hand-coded only":"Predicted only"} ✕</button>`);
@@ -747,7 +748,7 @@ function render(){
   $("more").textContent=`Show more (${R.length-shown} left)`;
 }
 function go(){shown=40;render();}
-function runSearch(raw){query=raw.trim();if(query)$("sort").value="rel";else if($("sort").value==="rel")$("sort").value="new";go();}
+function runSearch(raw){query=raw.trim();go();}
 document.addEventListener("change",e=>{const t=e.target;
   if(t.dataset&&t.dataset.f){const S=sel[t.dataset.f];t.checked?S.add(t.value):S.delete(t.value);const o=$("ms-"+t.dataset.f).open;go();$("ms-"+t.dataset.f).open=o;}
   else if(t.id==="sort"||t.id==="f-src")go();});
