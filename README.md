@@ -1,7 +1,7 @@
 
 # Hinge Reviews: Search, Browse, and Classification
 
-This project explores how users describe their experiences with Hinge through a collection of 493 App Store reviews posted between September 16 and October 4, 2026. Using a custom classification system, machine learning, and information retrieval methods, I developed an interactive browser that allows users to explore reviews by topic and sentiment.
+This project explores how users describe their experiences with Hinge through a collection of 493 App Store reviews posted between September 16 and October 4, 2026. I developed a custom classification scheme, used machine learning to scale classification across the collection, and experimented with information retrieval methods to evaluate how users could access the reviews. These efforts informed the development of an interactive browser that allows users to explore reviews by topic, sentiment, and star rating.
 
 **Live browser:** https://rubyasanchez.github.io/info202-hinge-finalbrowser/
 
