@@ -5,7 +5,7 @@ This project explores how users describe their experiences with Hinge through a 
 
 **Live browser:** https://rubyasanchez.github.io/info202-hinge-finalbrowser/
 
-**Report:** [Uploading 202FINAL_RSanchez.pdf…]()
+**Report:** [report.pdf](report.pdf)
 
 ## How to use the browser
 
@@ -22,7 +22,7 @@ Open the live browser using the link above or download the repository and open `
   - **Search vs. browse:** Compares the effectiveness of searching and browsing for different information needs.
   - **Retrieval-Augmented Generation (RAG):** Explores how retrieval affects the accuracy and reliability of generated answers.
 - `retrieval/`: Information needs and relevance judgments used to evaluate retrieval performance.
-- `report.pdf`: Final project report documenting my methodology, findings, and reflections.
+- [`report.pdf`](report.pdf): Final project report documenting my methodology, findings, and reflections.
 
 ## My facets
 
