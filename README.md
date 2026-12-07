@@ -1,10 +1,11 @@
+
 # Hinge Reviews: Search, Browse, and Classification
 
 This project explores how users describe their experiences with Hinge through a collection of 493 App Store reviews posted between September 16 and October 4, 2026. Using a custom classification system, machine learning, and information retrieval methods, I developed an interactive browser that allows users to explore reviews by topic and sentiment.
 
 **Live browser:** https://rubyasanchez.github.io/info202-hinge-finalbrowser/
 
-**Report:** [report.pdf](report.pdf)
+**Report:** [Uploading 202FINAL_RSanchez.pdf…]()
 
 ## How to use the browser
 
@@ -38,7 +39,9 @@ Open the notebooks in Google Colab and upload the required data files as indicat
 
 ## AI use
 
-I used Claude to assist with writing and debugging the code for my notebooks and building the interactive browser. I developed the classification scheme, hand-labeled 200 reviews, created information needs and relevance judgments, and evaluated the results. All interpretations, reflections, and conclusions are my own.
+I used Claude to assist with developing and debugging the code for my notebooks and building the interactive browser. When working on assignments, I included the assignment instructions and limitations in my prompts to ensure I was using AI within the permitted scope.
+
+I developed the classification scheme, hand-labeled 200 reviews, created information needs, made relevance judgments, and evaluated the results myself. To verify the code, I referred back to previous in-class notebooks, checked whether the outputs made sense in the context of my project, and had conversations with classmates as a sanity check. Taking INFO 206 alongside this course also helped me feel more comfortable reading and interpreting the code myself.
 
 ---
 
